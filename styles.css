@@ -1,0 +1,660 @@
+/* =======================
+   Base & Global Styles
+========================== */
+body, html {
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  display: flex;
+  flex-direction: column;
+  scroll-behavior: smooth;
+  background-color: #fff5f5;
+  color: #333;
+  padding-bottom: 100px;
+  box-sizing: border-box;
+}
+
+/* =======================
+   Header & Navigation
+========================== */
+header {
+  background: #9d0208;
+  color: black;
+  padding: 1.5em 1em;
+  position: relative;
+  z-index: 999;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.logo-heartbeat {
+  width: 80px;
+  animation: heartbeat 18s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 20%, 40%, 60%, 80%, 100% { transform: scale(1); }
+  10%, 30%, 50%, 70%, 90%      { transform: scale(1.15); }
+}
+
+.nav {
+  background-color: #bc3908;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Add this for vertical centering */
+  padding: 0.6rem 1rem;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+nav ul {
+  list-style: none;
+  display: flex ;
+  justify-content: center ;
+  align-items: center ;
+  margin: 0;
+  padding: 0 ;
+  gap: 30px;
+}
+
+nav ul li a {
+  color: skyblue;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: background 0.3s, color 0.3s;
+}
+
+nav ul li a:hover {
+  color: #007bff;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.video-banner {
+  position: relative;
+  width: 100%;
+  height: 60vh;
+  overflow: hidden;
+}
+
+.video-banner video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4); /* Slight dark overlay for readability */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+  padding: 20px;
+}
+
+.video-overlay h2 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.video-overlay p {
+  font-size: 1.2rem;
+}
+
+/* =======================
+   Hero Section
+========================== */
+.hero {
+  text-align: center;
+  padding: 100px 20px 50px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: transparent;
+}
+
+.hero-tagline {
+  font-size: 3rem;
+  font-weight: bold;
+  background: linear-gradient(80deg, #ffafcc , #219ebc);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: glowText 4s ease-in-out infinite alternate, fadeSlideUp 2s ease forwards;
+}
+
+@keyframes glowText {
+  3% { text-shadow: 0 0 10px red , 0 0 20px blue; }
+  100% { text-shadow: 0 2px 20px darkblue , 0 0 30px black; }
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =======================
+   Banner
+========================== */
+#banner {
+  background: linear-gradient(rgba(183,28,28,0.8), rgba(183,28,28,0.8)), 
+              url('https://i0.wp.com/sciencetranslated.org/wp-content/uploads/2021/10/Heart-Article-Hero-1200x500-Bianca-Mammarella.gif?fit=1200%2C500&ssl=1') repeat center/cover;
+  color: black;
+  padding: 15px 1px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.cta-button {
+  background: #fff;
+  color: #b71c1c;
+  padding: 14px 20px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 8px;
+  display: inline-block;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.cta-button:hover {
+  background: #ffe5e5;
+  transform: scale(1.05);
+}
+
+/* =======================
+   General Sections
+========================== */
+section {
+  text-align: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 50px 20px;
+}
+
+section h2 {
+  color: #b71c1c;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+}
+section p {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto; /* Center paragraph */
+}
+
+/* =======================
+   Card Section
+========================== */
+.card-section {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 30px 15px;
+  font-weight: bold;
+  background: linear-gradient(rgba(183,28,28,0.8), rgba(183,28,28,0.8)),
+          url('https://as2.ftcdn.net/jpg/03/26/06/75/1000_F_326067522_ptXvtEaaeXWHVU7pa9DYdrVTt8j17Fdn.jpg') no-repeat center/cover;
+}
+
+.card {
+  background: #ffc4d6;
+  padding: 25px;
+  width: 280px;
+  border-radius: 15px;
+  box-shadow: 0 50px 20px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 1s ease;
+  flex: 0.5 1 280px;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card i {
+  color: #b71c1c;
+  margin-bottom: 1px;
+}
+
+/* 3D Card Flip */
+.card-3d {
+  perspective: 1000px;
+}
+
+.card-inner {
+  position: relative;
+  width: 500px;
+  height: 200px;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+}
+
+.card-3d:hover .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+
+.card-back {
+  transform: rotateY(180deg);
+}
+
+/* =======================
+   Sign-Up Section
+========================== */
+.signup-form {
+  background: url('https://i.postimg.cc/bYSRBJV6/200w.gif') center center no-repeat;
+  background-size: contain;
+  padding: 40px 30px;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.1); /* Light transparent white */
+  max-width: 500px;
+  margin: 0 auto;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Glass border */
+  animation: float 3s ease-in-out infinite; /* Form ko thoda float effect */
+}
+
+/* Floating Animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+
+/* =======================
+   Input Groups
+========================== */
+.input-group {
+  position: relative;
+  margin: 15px 0;
+  opacity: 0;
+  transform: translateY(30px) scale(0.95);
+  animation: inputFloatIn 0.8s ease-out forwards;
+  animation-delay: var(--delay, 0s);
+}
+
+.input-group:nth-child(1) { --delay: 0.1s; }
+.input-group:nth-child(2) { --delay: 0.2s; }
+.input-group:nth-child(3) { --delay: 0.3s; }
+.input-group:nth-child(4) { --delay: 0.4s; }
+.input-group:nth-child(5) { --delay: 0.5s; }
+
+.input-group i {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c0392b;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 12px 45px 12px 40px;
+  border-radius: 50px;
+  background: rgba(255,255,255,0.8);
+  font-size: 16px;
+  border: 1px solid #ccc;
+  color: #333;
+  box-sizing: border-box;
+  appearance: none;
+  outline: none;
+}
+
+.input-group input:valid {
+  border-color: green;
+}
+
+.input-group input:invalid {
+  border-color: red;
+}
+
+/* =======================
+   Form Button
+========================== */
+.signup-form button,
+.glass-form button {
+  width: 100%;
+  background: #c0392b;
+  color: #caf0f8;
+  padding: 10px;
+  border: none;
+  border-radius: 20px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.glass-form button:hover,
+.signup-form button:hover {
+  background: #c62828;
+}
+
+/* =======================
+   Animations
+========================== */
+@keyframes inputFloatIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes formPopIn {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideXIn {
+  0% { opacity: 0; transform: translateX(-100px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideFadeIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  0% { opacity: 0; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* Keyframes for pulse animation */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.7);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 15px rgba(230, 57, 70, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(230, 57, 70, 0);
+  }
+}
+
+/* Styling the sign-up button */
+.glass-form button {
+  padding: 15px 25px;
+  font-size: 1.4rem;
+  background-color: #e63946;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  animation: pulse 3.5s infinite;
+}
+
+/* Hover effect for the button */
+.glass-form button:hover {
+  background-color: #ff7e5f;
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(255, 126, 95, 0.6);
+}
+
+/* =======================
+   Utility
+========================== */
+.icon {
+  margin-right: 8px;
+  color: #b71c1c;
+}
+
+iframe {
+  border: none;
+  border-radius: 10px;
+  margin-top: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.hidden {
+  display: none;
+}
+.success-message {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  padding: 15px;
+  border-radius: 8rpx;
+  text-align: center;
+  color: white;
+  animation: fadeInScale 0.6s ease-out forwards;
+  margin-top: 20px;
+}
+
+
+/* =======================
+   Responsive Design
+========================== */
+@media (max-width: 600px) {
+  .card-section {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .glass-form {
+    padding: 20px;
+  }
+}
+footer {
+  background-color: red; /* Dark background */
+  color: black ;             /* White text */
+  padding: 20px 0;         /* Vertical spacing */
+  text-align: center;      /* Center text */
+  font-size: 14px;         /* Slightly smaller font */
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5); /* Optional shadow effect */
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease-in-out;
+}
+
+footer p {
+  margin: 0;
+  padding: 0;
+  animation: fadeInText 1s ease-in-out both;
+}
+
+/* Optional glow on hover */
+footer:hover {
+  background-color: pink ;
+}
+
+/* Optional text fade-in animation */
+@keyframes fadeInText {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Go to Top Button Styles */
+.go-to-top-btn {
+  position: fixed;
+  bottom: 35px;
+  right: 30px;  
+  background-color: #ba181b;
+  color: white; /* Changed to white for better contrast */
+  border: none;
+  padding: 10px;
+  border-radius: 70%;
+  font-size: 24px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  z-index: 9999; /* Make sure it's on top */
+  transition: all 0.3s ease;
+  opacity: 1 ;  /* Slightly transparent */
+  animation: pulse 0.8s infinite; /* Pulse animation */
+}
+
+.go-to-top-btn:hover {
+  background-color: #e04350; /* Hover color */
+  opacity: 1;  /* Full opacity on hover */
+  transform: scale(1.1);
+}
+
+.go-to-top-btn:focus {
+  outline: none;  /* Remove focus outline */
+}
+
+/* Hide the button initially when at top of the page */
+.go-to-top-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+}
+
+/* General container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* Header */
+.header {
+  background-color: #c62828;
+  color: white;
+  padding: 1rem 0;
+  text-align: center;
+}
+
+.header nav ul {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.header nav ul li a {
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+}
+
+/* Members Section */
+.members-section {
+  background-color: #fff5f5;
+  padding: 4rem 1rem;
+  text-align: center;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.member-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin: 10px auto;
+  max-width: 300px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.member-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  justify-content: center ;
+}
+
+.member-card:hover {
+  transform: scale(1.05);
+}
+
+.map-section {
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #9d0208, #6a040f);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.map-container {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  height: 500px;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  animation: floatMap 6s ease-in-out infinite;
+}
+
+/* Floating animation */
+@keyframes floatMap {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+#custom-map {
+  height: 400px;
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.gm-style-iw-d {
+  font-family: 'Poppins', sans-serif;
+}
